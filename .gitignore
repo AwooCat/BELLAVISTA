@@ -1,0 +1,28 @@
+# Ignore nix store results and build artifacts
+result/
+shaderbg/builddir/
+shaderbg/*.o
+shaderbg/*.log
+
+# Ignore system files
+*.swp
+*.tmp
+*.bak
+*~
+
+# Ignore user-specific configs / cache
+*.local
+.cache/
+.nix-profile/
+*.lock
+
+# Ignore embedded git repos inside themes
+VUEBELLE/sddm-astronaut-theme/.git/
+VUEBELLE/sddm-themes/astronaut/.git/
+
+# Ignore old backups (if you still have them)
+VUEBELLE_backup/
+*.zip
+
+# Ignore any sensitive history accidentally left
+*.history
