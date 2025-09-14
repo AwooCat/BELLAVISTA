@@ -1,0 +1,131 @@
+{
+  description = "Hyprland Gaming NixOS with Home Manager (VueBelle)";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  outputs = { self, nixpkgs, home-manager, ... }:
+    let
+      system = "x86_64-linux";
+      hostname = "nixos";
+      username = "ryu";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      packages.${system} = {
+        # Astronaut SDDM theme
+        sddmAstronaut = pkgs.stdenv.mkDerivation {
+          pname = "sddm-astronaut-theme";
+          version = "1.0-unstable-2025-01-05";
+
+          src = pkgs.fetchFromGitHub {
+            owner = "Keyitdev";
+            repo = "sddm-astronaut-theme";
+            rev = "11c0bf6147bbea466ce2e2b0559e9a9abdbcc7c3";
+            hash = "sha256-gBSz+k/qgEaIWh1Txdgwlou/Lfrfv3ABzyxYwlrLjDk=";
+          };
+
+          dontWrapQtApps = true;
+          propagatedBuildInputs = with pkgs.kdePackages; [
+            qt5compat qtsvg qtmultimedia qtvirtualkeyboard
+          ];
+
+          installPhase = ''
+            mkdir -p $out/share/sddm/themes/sddm-astronaut-theme
+            cp -r $src/* $out/share/sddm/themes/sddm-astronaut-theme
+          '';
+
+          meta = with pkgs.lib; {
+            description = "SDDM Astronaut theme";
+            homepage = "https://github.com/Keyitdev/sddm-astronaut-theme";
+            license = licenses.gpl3;
+          };
+        };
+
+        # Greeter wrapper
+        sddmGreeterWrapper = pkgs.writeShellScriptBin "sddm-greeter-qt6-wrapper" ''
+          export QT_PLUGIN_PATH="${pkgs.qt6.qtbase}/lib/qt6/plugins:${pkgs.qt6.qtmultimedia}/lib/qt6/plugins"
+          export QML2_IMPORT_PATH="${pkgs.qt6.qtbase}/lib/qt6/qml:${pkgs.qt6.qtmultimedia}/lib/qt6/qml"
+          exec ${pkgs.kdePackages.sddm}/bin/sddm-greeter-qt6 "$@"
+        '';
+      };
+
+      nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
+        inherit system;
+
+        modules = [
+          ./configuration.nix
+
+          ({ pkgs, lib, ... }: {
+            nixpkgs.config.allowUnfree = true;
+
+            programs.hyprland.enable = true;
+            programs.hyprland.withUWSM = true;
+            programs.hyprland.xwayland.enable = true;
+
+            environment.systemPackages = with pkgs; [
+              hyprland hyprpaper waybar wofi librewolf firefox steam lutris heroic
+              fastfetch kdePackages.okular lm_sensors wine winetricks signal-desktop
+              lolcat pcmanfm gvfs udisks2 usbimager simplex-chat-desktop
+              kdePackages.sddm qt6.qtbase qt6.qtsvg qt6.qtvirtualkeyboard qt6.qtmultimedia
+              qt6.qtwayland libxkbcommon xorg.xorgserver xorg.libX11 xorg.libxcb
+              self.packages.${system}.sddmAstronaut
+              self.packages.${system}.sddmGreeterWrapper
+            ];
+
+            boot.kernelModules = lib.mkForce [ "k10temp" "coretemp" ];
+
+            swapDevices = [
+              { device = "/swapfile"; size = 12288; }
+            ];
+
+            services.displayManager.sddm = {
+              enable = true;
+              package = pkgs.kdePackages.sddm;
+              theme = "sddm-astronaut-theme";
+              extraPackages = with pkgs; [
+                self.packages.${system}.sddmAstronaut
+                kdePackages.qtsvg
+                kdePackages.qtvirtualkeyboard
+                kdePackages.qtmultimedia
+              ];
+            };
+          })
+        ];
+      };
+
+      homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+
+        modules = [
+          ./home.nix
+
+          {
+            home.packages = [
+              (pkgs.stdenv.mkDerivation {
+                pname = "shaderbg";
+                version = "0.0.1";
+                src = pkgs.fetchzip {
+                  url = "https://github.com/Mr-Pine/shaderbg/archive/refs/heads/main.zip";
+                  sha256 = "J+fRzSTEMlT9oLVZqbstrDxuKiJTAHNTLxB8IPgdom0=";
+                };
+                nativeBuildInputs = [
+                  pkgs.meson pkgs.ninja pkgs.pkg-config pkgs.libGLU
+                  pkgs.wayland pkgs.wayland-scanner
+                ];
+                configurePhase = "meson setup builddir";
+                buildPhase = "meson compile -C builddir";
+                installPhase = ''
+                  mkdir -p $out/bin
+                  cp builddir/shaderbg $out/bin/
+                '';
+              })
+            ];
+          }
+        ];
+      };
+    };
+}
