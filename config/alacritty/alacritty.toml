@@ -1,0 +1,39 @@
+# Fonts
+[font]
+normal.family = "JetBrainsMono Nerd Font Mono"
+normal.style = "Regular"
+size = 12.0
+
+# Window
+[window]
+opacity = 0.3        # Makes terminal slightly transparent
+decorations = "full" # Full titlebar, can be "none"
+
+# Cursor
+[cursor]
+style = "Beam"      
+
+# Colors
+[colors.primary]
+background = "#1e1e2e"  
+foreground = "#ff06b5"
+
+[colors.normal]
+black   = "#45475a"
+red     = "#f38ba8"
+green   = "#a6e3a1"
+yellow  = "#f9e2af"
+blue    = "#89b4fa"
+magenta = "#f5c2e7"
+cyan    = "#94e2d5"
+white   = "#bac2de"
+
+[colors.bright]
+black   = "#585b70"
+red     = "#f38ba8"
+green   = "#a6e3a1"
+yellow  = "#f9e2af"
+blue    = "#89b4fa"
+magenta = "#f5c2e7"
+cyan    = "#94e2d5"
+white   = "#a6adc8"

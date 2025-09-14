@@ -48,7 +48,7 @@
           environment.systemPackages = with pkgs; [
             hyprland hyprpaper waybar wofi librewolf firefox steam lutris heroic
             fastfetch kdePackages.okular lm_sensors wine winetricks signal-desktop
-            lolcat pcmanfm gvfs udisks2 usbimager simplex-chat-desktop
+            lolcat pcmanfm gvfs udisks2 usbimager simplex-chat-desktop lokinet
             pkgs.qt6.qtbase pkgs.qt6.qtsvg pkgs.qt6.qtmultimedia pkgs.qt6.qtvirtualkeyboard pkgs.qt6.qtwayland
             self.packages.${system}.sddmAstronautVideo
           ];
