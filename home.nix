@@ -7,7 +7,7 @@ let
   "position": "bottom",
   "modules-left": ["custom/launcher"],
   "modules-center": ["clock"],
-  "modules-right": ["network","bluetooth","pulseaudio","cpu","memory","tray","battery"],
+  "modules-right": ["network","pulseaudio","cpu","memory","tray","battery"],
   "custom/launcher": {
     "exec": "echo '{\"text\": \"\"}'",
     "interval": 0,
@@ -83,14 +83,24 @@ in {
     })
   ];
 
-  # Waybar config
-  home.file.".config/waybar/config".text = waybarConfig;
-  home.file.".config/waybar/style.css".text = ''
-    * { font-family: "JetBrainsMono Nerd Font Mono", monospace; font-size: 13px; }
-    #clock { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
-    #network { color: #FF06B5; margin-left: 40px; margin-right: 20px; }
-    #tray { margin-left: 20px; margin-right: 20px; }
-  '';
+home.file.".config/waybar/config".text = waybarConfig;
+home.file.".config/waybar/style.css".text = ''
+  * { font-family: "JetBrainsMono Nerd Font Mono", monospace; font-size: 13px; }
+
+  #waybar { background: rgba(0,0,0,0.2); box-shadow: none; }
+
+  #custom-launcher { color: #FF06B5; margin-right: 20px; }
+  #clock { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
+  #network { color: #FF06B5; margin-left: 40px; margin-right: 20px; }
+  #bluetooth { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
+  #pulseaudio { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
+  #cpu { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
+  #memory { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
+  #battery { color:#FF06B5; }
+  #battery.low { color:#FFD300; }
+  #battery.critical { color:#43fbff; }
+  #tray { margin-left: 20px; margin-right: 20px; }
+'';
 
   # Alacritty config (flake-friendly)
 home.file.".config/alacritty/alacritty.toml".source = ./config/alacritty/alacritty.toml;
