@@ -9,20 +9,21 @@ let
   "modules-center": ["clock"],
   "modules-right": ["network","pulseaudio","cpu","memory","tray","battery"],
   "custom/launcher": {
-    "exec": "echo '{\"text\": \"\"}'",
-    "interval": 0,
-    "return-type": "json",
-    "on-click": "wofi --show drun",
-    "tooltip": "Applications"
-  },
+  "exec": "echo '{\"text\": \"\"}'",
+  "interval": 15,
+  "return-type": "json",
+  "on-click": "wofi --show drun",
+  "tooltip": "Applications"
+},
+
   "clock": { "format": "{:%H:%M}" },
   "network": { "format-wifi": " {signalStrength}%", "format-ethernet": " {ifname}", "format-disconnected": "⚠", "on-click": "alacritty -e nmtui" },
   "bluetooth": { "format": "", "on-click": "blueman-applet" },
   "pulseaudio": { "format": " {volume}%", "format-muted": " muted", "on-click": "pamixer -t", "on-scroll-up": "pamixer -i 5", "on-scroll-down": "pamixer -d 5" },
-  "cpu": { "format": "🖥 {usage}%", "tooltip": true, "on-click": "alacritty -e btop" },
-  "memory": { "format": " {used}/{total} GB", "tooltip": true, "on-click": "alacritty -e htop" },
+  "cpu": { "format": "󰻠 {usage}%", "tooltip": true, "on-click": "alacritty -e btop" },
+  "memory": { "format": "󰍛 {used}/{total} GB", "tooltip": true, "on-click": "alacritty -e htop" },
   "battery": { "format": "🔋 {capacity}%", "low": 40, "critical": 15 },
-  "tray": { "icon-size": 16, "spacing": 10 }
+  "tray": { "icon-size": 20, "spacing": 10 },
 }
 '';
 
@@ -85,9 +86,9 @@ in {
 
 home.file.".config/waybar/config".text = waybarConfig;
 home.file.".config/waybar/style.css".text = ''
-  * { font-family: "JetBrainsMono Nerd Font Mono", monospace; font-size: 13px; }
+  * { font-family: "JetBrainsMono Nerd Font Mono", monospace; font-size: 20px; }
 
-  #waybar { background: rgba(0,0,0,0.2); box-shadow: none; }
+#waybar { background: rgba(0,0,0,0.2); box-shadow: none; }
 
   #custom-launcher { color: #FF06B5; margin-right: 20px; }
   #clock { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
