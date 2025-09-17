@@ -3,17 +3,19 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
+outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, ... }:
   let
     system = "x86_64-linux";
     hostname = "nixos";
     username = "ryu";
     pkgs = nixpkgs.legacyPackages.${system};
-  in {
+    unstable = nixpkgs-unstable.legacyPackages.${system};
+ in {
     packages.${system} = {
       sddmAstronautVideo = pkgs.stdenv.mkDerivation {
         pname = "sddm-astronaut-video";
@@ -46,13 +48,14 @@
           programs.hyprland.xwayland.enable = true;
 
           environment.systemPackages = with pkgs; [
-            hyprland hyprpaper waybar wofi librewolf firefox steam lutris heroic
+            hyprland hyprpaper waybar wofi librewolf firefox steam lutris 
             fastfetch kdePackages.okular lm_sensors wine winetricks signal-desktop
             lolcat pcmanfm gvfs udisks2 usbimager simplex-chat-desktop lokinet
             pkgs.qt6.qtbase pkgs.qt6.qtsvg pkgs.qt6.qtmultimedia pkgs.qt6.qtvirtualkeyboard pkgs.qt6.qtwayland
             self.packages.${system}.sddmAstronautVideo
-          ];
-
+] ++ (with unstable; [
+  heroic
+]);
           boot.kernelModules = lib.mkForce [ "k10temp" "coretemp" ];
 
           swapDevices = [
