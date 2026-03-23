@@ -1,11 +1,10 @@
 { config, pkgs, lib, ... }:
-
 {
   imports = [
     ./hardware-configuration.nix
   ];
 
-  # Enable experimental nix features for flakes
+  # Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Bootloader
@@ -27,12 +26,10 @@
   i18n.defaultLocale = "en_GB.UTF-8";
   console.keyMap = "sg";
 
-  # X server & display manager
+  # X server (needed for XWayland + NVIDIA)
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
-  services.displayManager.sddm.enable = true;
-  services.displayManager.defaultSession = "hyprland-uwsm"; # matches Hyprland session
-  programs.hyprland.enable = true;
+  services.displayManager.defaultSession = "hyprland-uwsm";
 
   # Audio
   services.pipewire = {
@@ -47,14 +44,12 @@
     extraGroups = [ "networkmanager" "wheel" "video" ];
     shell = pkgs.zsh;
   };
-
-  # Enable ZSH properly
   programs.zsh.enable = true;
 
-  # NVIDIA setup
+  # NVIDIA
   hardware.nvidia = {
-  package = pkgs.linuxPackages_6_12.nvidiaPackages.stable;
-  modesetting.enable = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    modesetting.enable = true;
     nvidiaSettings = true;
     nvidiaPersistenced = true;
     open = false;
@@ -71,21 +66,18 @@
     LIBVA_DRIVER_NAME = "nvidia";
   };
 
-  # Swapfile (12GB)
+  # Swap
   swapDevices = [
     { device = "/swapfile"; size = 12288; }
   ];
-# ZRAM swap (~2GB)
-zramSwap = {
-  enable = true;
-  memoryPercent = 15; # ~2GB on your 13GB RAM
-  algorithm = "zstd"; # fast compression
-};
 
+  zramSwap = {
+    enable = true;
+    memoryPercent = 15;
+    algorithm = "zstd";
+  };
 
-  # Optional programs
   programs.steam.enable = true;
 
-  # System version
-  system.stateVersion = "25.05";
+  system.stateVersion = "25.11";
 }
