@@ -35,23 +35,15 @@
       inherit system;
       modules = [
         ./configuration.nix
-
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.users.${username} = import ./home.nix;
         }
-
         ({ pkgs, lib, config, ... }: {
-          nixpkgs.config.allowUnfree = true;
-
-          programs.hyprland.enable = true;
-          programs.hyprland.withUWSM = true;
-          programs.hyprland.xwayland.enable = true;
-
           environment.systemPackages = with pkgs; [
-            hyprland hyprpaper waybar wofi
+            hyprland hyprpaper
             librewolf firefox
             steam lutris bolt-launcher
             fastfetch kdePackages.okular
@@ -64,21 +56,12 @@
           ] ++ (with unstable; [
             heroic
           ]);
-
-          boot.kernelModules = [ "k10temp" "coretemp" ];
-
-          services.displayManager.sddm = {
-            enable = true;
-            package = pkgs.kdePackages.sddm;
-            theme = "astronaut-video";
-            extraPackages = with pkgs; [
-              self.packages.${system}.sddmAstronautVideo
-              pkgs.qt6.qtmultimedia
-              pkgs.qt6.qtvirtualkeyboard
-              pkgs.qt6.qtsvg
-            ];
-            enableHidpi = true;
-          };
+          services.displayManager.sddm.extraPackages = with pkgs; [
+            self.packages.${system}.sddmAstronautVideo
+            pkgs.qt6.qtmultimedia
+            pkgs.qt6.qtvirtualkeyboard
+            pkgs.qt6.qtsvg
+          ];
         })
       ];
     };

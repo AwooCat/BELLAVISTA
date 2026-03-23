@@ -12,6 +12,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_6_12;
   boot.blacklistedKernelModules = [ "nouveau" ];
+  boot.kernelModules = [ "k10temp" "coretemp" ];
 
   # Hostname & networking
   networking.hostName = "nixos";
@@ -26,10 +27,23 @@
   i18n.defaultLocale = "en_GB.UTF-8";
   console.keyMap = "sg";
 
+  # Hyprland
+  programs.hyprland.enable = true;
+  programs.hyprland.withUWSM = true;
+  programs.hyprland.xwayland.enable = true;
+
   # X server (needed for XWayland + NVIDIA)
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
+
+  # Display manager
   services.displayManager.defaultSession = "hyprland-uwsm";
+  services.displayManager.sddm = {
+    enable = true;
+    package = pkgs.kdePackages.sddm;
+    theme = "astronaut-video";
+    enableHidpi = true;
+  };
 
   # Audio
   services.pipewire = {
@@ -66,6 +80,9 @@
     LIBVA_DRIVER_NAME = "nvidia";
   };
 
+  # Unfree packages
+  nixpkgs.config.allowUnfree = true;
+
   # Swap
   swapDevices = [
     { device = "/swapfile"; size = 12288; }
@@ -78,6 +95,5 @@
   };
 
   programs.steam.enable = true;
-
   system.stateVersion = "25.11";
 }
