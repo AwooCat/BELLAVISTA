@@ -1,0 +1,94 @@
+configuration {
+  modi: "drun";
+  show-icons: true;
+  icon-theme: "Papirus";
+  font: "JetBrainsMono Nerd Font 14";
+  display-drun: "󰀻  Apps";
+}
+
+* {
+  bg: rgba(39, 8, 49, 0.45);
+  fg: #FF06B5;
+  bg-alt: rgba(26, 10, 46, 0.55);
+  border-col: #dc193e;
+  selected-bg: #FF06B5;
+  selected-fg: #0A0514;
+  background-color: @bg;
+  foreground: @fg;
+  text-color: @fg;
+  selected-normal-background: @selected-bg;
+  selected-normal-foreground: @selected-fg;
+  selected-active-background: @selected-bg;
+  selected-active-foreground: @selected-fg;
+  selected-urgent-background: @selected-bg;
+  selected-urgent-foreground: @selected-fg;
+  normal-background: @bg;
+  normal-foreground: @fg;
+  active-background: @bg-alt;
+  active-foreground: @fg;
+  urgent-background: @bg;
+  urgent-foreground: #FF2A6D;
+  alternate-normal-background: @bg-alt;
+  alternate-normal-foreground: @fg;
+}
+
+window {
+  width: 42%;
+  border: 3px;
+  border-color: @border-col;
+  border-radius: 12px;
+  background-color: @bg;
+}
+
+mainbox {
+  background-color: transparent;
+  padding: 8px;
+}
+
+inputbar {
+  background-color: @bg-alt;
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin: 8px 8px 0;
+  text-color: @fg;
+}
+
+prompt {
+  text-color: @fg;
+}
+
+listview {
+  background-color: transparent;
+  padding: 8px;
+  lines: 10;
+  spacing: 4px;
+  scrollbar: false;
+}
+
+element {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background-color: transparent;
+  text-color: @fg;
+  spacing: 12px;
+}
+
+element selected {
+  background-color: @selected-bg;
+  text-color: @selected-fg;
+}
+
+element-text,
+element-icon {
+  background-color: inherit;
+  text-color: inherit;
+}
+
+element-icon {
+  size: 28px;
+  padding: 0 4px;
+}
+
+element-text {
+  vertical-align: 0.5;
+}

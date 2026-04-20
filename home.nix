@@ -4,32 +4,81 @@ let
 {
   "layer": "top",
   "position": "bottom",
-  "modules-left": ["custom/launcher"],
-  "modules-center": ["clock"],
-  "modules-right": ["network","pulseaudio","cpu","memory","tray","battery"],
+  "height": 36,
+"modules-left": ["custom/launcher"],
+"modules-center": ["clock"],
+"modules-right": ["cpu","memory","network","pulseaudio","battery","tray","custom/lock","custom/power"],
   "custom/launcher": {
-    "exec": "echo '{\"text\": \"\"}'",
-    "interval": 15,
+    "exec": "echo '{\"text\": \"󱄅\"}'",
+    "interval": "once",
     "return-type": "json",
-    "on-click": "wofi --show drun",
-    "tooltip": "Applications"
+    "on-click": "rofi -show drun",
+    "tooltip": false
   },
-  "clock": { "format": "{:%H:%M}" },
-  "network": { "format-wifi": " {signalStrength}%", "format-ethernet": " {ifname}", "format-disconnected": "⚠", "on-click": "alacritty -e nmtui" },
-  "bluetooth": { "format": "", "on-click": "blueman-applet" },
-  "pulseaudio": { "format": " {volume}%", "format-muted": " muted", "on-click": "pamixer -t", "on-scroll-up": "pamixer -i 5", "on-scroll-down": "pamixer -d 5" },
-  "cpu": { "format": "󰻠 {usage}%", "tooltip": true, "on-click": "alacritty -e btop" },
-  "memory": { "format": "󰍛 {used}/{total} GB", "tooltip": true, "on-click": "alacritty -e htop" },
-  "battery": { "format": "🔋 {capacity}%", "low": 40, "critical": 15 },
-  "tray": { "icon-size": 20, "spacing": 10 }
+  "custom/sep": {
+    "format": "|",
+    "interval": "once",
+    "tooltip": false
+  },
+  "custom/lock": {
+    "format": "󰌾",
+    "on-click": "hyprctl dispatch exit",
+    "tooltip": false
+  },
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "wlogout",
+    "tooltip": false
+  },
+  "clock": {
+    "format": "󰥔 {:%H:%M}",
+    "format-alt": "󰃭 {:%a %d %b}",
+    "tooltip": false
+  },
+  "network": {
+    "format-wifi": "󰤨 {signalStrength}%",
+    "format-ethernet": "󰈀 {ifname}",
+    "format-disconnected": "󰤭",
+    "on-click": "alacritty -e nmtui",
+    "tooltip": false
+  },
+  "pulseaudio": {
+    "format": "󰕾 {volume}%",
+    "format-muted": "󰖁",
+    "on-click": "pamixer -t",
+    "on-scroll-up": "pamixer -i 5",
+    "on-scroll-down": "pamixer -d 5",
+    "tooltip": false
+  },
+  "cpu": {
+    "format": "󰻠 {usage}%",
+    "interval": 2,
+    "on-click": "alacritty -e btop",
+    "tooltip": false
+  },
+  "memory": {
+    "format": "󰍛 {used:0.1f}G",
+    "interval": 2,
+    "on-click": "alacritty -e htop",
+    "tooltip": false
+  },
+  "battery": {
+    "format": "󰁹 {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-discharging": "󰂃 {capacity}%",
+    "states": { "warning": 40, "critical": 15 },
+    "tooltip": false
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  }
 }
 '';
 in {
   home.username = "ryu";
   home.homeDirectory = "/home/ryu";
   home.stateVersion = "25.11";
-
-  # Zsh with Powerlevel10k (proper nix way)
   programs.zsh = {
     enable = true;
     plugins = [{
@@ -39,7 +88,7 @@ in {
     }];
     initContent = ''
       POWERLEVEL9K_MODE="nerdfont-complete"
-      POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(context dir rbenv vcs)
+      POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(dir vcs)
       POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(status root_indicator background_jobs history time)
       POWERLEVEL9K_CONTEXT_TEMPLATE=$'\ue795'
       POWERLEVEL9K_CONTEXT_DEFAULT_FOREGROUND='#0abdc6'
@@ -57,12 +106,11 @@ in {
       POWERLEVEL9K_TIME_FORMAT='%D{%H:%M}'
     '';
   };
-
   home.packages = with pkgs; [
-    alacritty waybar swaylock git vim zsh
+    alacritty waybar swaylock wlogout git vim zsh
     jetbrains-mono nerd-fonts.jetbrains-mono
     papirus-icon-theme catppuccin-gtk
-    wofi pulseaudio grim slurp gimp pamixer btop htop blueman
+    rofi pulseaudio grim slurp gimp pamixer btop htop blueman
     (pkgs.stdenv.mkDerivation {
       pname = "shaderbg";
       version = "0.0.1";
@@ -82,26 +130,70 @@ in {
       '';
     })
   ];
-
   home.file.".config/waybar/config".text = waybarConfig;
   home.file.".config/waybar/style.css".text = ''
-    * { font-family: "JetBrainsMono Nerd Font Mono", monospace; font-size: 20px; }
-    #waybar { background: rgba(0,0,0,0.2); box-shadow: none; }
-    #custom-launcher { color: #FF06B5; margin-right: 20px; }
-    #clock { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
-    #network { color: #FF06B5; margin-left: 40px; margin-right: 20px; }
-    #bluetooth { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
-    #pulseaudio { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
-    #cpu { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
-    #memory { color: #FF06B5; margin-left: 20px; margin-right: 20px; }
-    #battery { color:#FF06B5; }
-    #battery.low { color:#FFD300; }
-    #battery.critical { color:#43fbff; }
-    #tray { margin-left: 20px; margin-right: 20px; }
+    * {
+      font-family: "JetBrainsMono Nerd Font", monospace;
+      font-size: 14px;
+      border: none;
+      border-radius: 0;
+      min-height: 0;
+    }
+    #waybar {
+      background: rgba(10, 5, 20, 0.85);
+      border-top: 1px solid rgba(255, 6, 181, 0.3);
+      color: #FF06B5;
+    }
+    #custom-launcher {
+      color: #FF06B5;
+      font-size: 20px;
+      padding: 0 12px;
+    }
+    #custom-sep {
+      color: rgba(255, 6, 181, 0.3);
+      padding: 0 4px;
+    }
+    #clock {
+      color: #FF06B5;
+      padding: 0 12px;
+    }
+    #cpu, #memory {
+      color: #0abdc6;
+      padding: 0 10px;
+    }
+    #network, #pulseaudio {
+      color: #FF06B5;
+      padding: 0 10px;
+    }
+    #battery {
+      color: #FF06B5;
+      padding: 0 10px;
+    }
+    #battery.warning {
+      color: #FFD300;
+    }
+    #battery.critical {
+      color: #43fbff;
+    }
+    #tray {
+      padding: 0 8px;
+    }
+    #custom-lock {
+      color: #0abdc6;
+      padding: 0 10px;
+      font-size: 16px;
+    }
+    #custom-power {
+      color: #FF06B5;
+      padding: 0 12px;
+      font-size: 16px;
+    }
+    #custom-lock:hover, #custom-power:hover {
+      background: rgba(255, 6, 181, 0.15);
+    }
   '';
-
   home.file.".config/alacritty/alacritty.toml".source = ./config/alacritty/alacritty.toml;
-
+  home.file.".config/rofi/config.rasi".source = ./config/rofi/config.rasi;
   wayland.windowManager.hyprland = {
     enable = true;
     settings = {
@@ -111,7 +203,7 @@ in {
         "$mod, Q, killactive"
         "$mod, F, fullscreen"
         "$mod SHIFT, E, exit"
-        "$mod, D, exec, wofi --show drun"
+        "$mod, D, exec, rofi -show drun"
         "$mod, S, exec, bash -c 'TMP_SCREENSHOT=$HOME/Pictures/screenshot-$(date +%s).png; grim -g \"$(slurp)\" \"$TMP_SCREENSHOT\" && gimp \"$TMP_SCREENSHOT\"'"
         "$mod, L, exec, librewolf"
         "$mod, M, exec, steam"
@@ -125,7 +217,7 @@ in {
         "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE"
         "waybar"
         "blueman-applet"
-        "shaderbg eDP-1 ~/VUEBELLE/ff06b5.frag"
+        "shaderbg --fps 60 eDP-1 ~/VUEBELLE/synthwave.frag"
       ];
       monitor = [ ",preferred,auto,1" ];
       env = [ "XCURSOR_SIZE,24" ];
@@ -137,6 +229,13 @@ in {
         "col.active_border" = "rgba(ff00ffaa)";
         "col.inactive_border" = "rgba(1a1a1aaa)";
       };
+      decoration = {
+        blur = {
+          enabled = true;
+          size = 8;
+          passes = 2;
+        };
+      };
     };
     extraConfig = ''
       animations {
@@ -146,6 +245,8 @@ in {
         animation = windowsOut, 1, 5, default, slide
         animation = fade, 1, 10, default
       }
+        layerrule = blur, rofi
+  layerrule = ignorezero, rofi
     '';
   };
 }
