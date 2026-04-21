@@ -217,7 +217,7 @@ in {
         "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE"
         "waybar"
         "blueman-applet"
-        "shaderbg --fps 60 eDP-1 ~/VUEBELLE/synthwave.frag"
+        "shaderbg --fps 60 eDP-1 ${./synthwave.frag}"
       ];
       monitor = [ ",preferred,auto,1" ];
       env = [ "XCURSOR_SIZE,24" ];
