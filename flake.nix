@@ -15,7 +15,7 @@
     hostname = settings.hostname;
     username = settings.username;
     gpu = settings.gpu;
-    pkgs = nixpkgs.legacyPackages.${system};
+    pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
     unstable = nixpkgs-unstable.legacyPackages.${system};
     gpuProfile = ./profiles/${gpu}.nix;
   in {
@@ -46,28 +46,7 @@
           home-manager.users.${username} = import ./home.nix;
           home-manager.extraSpecialArgs = { inherit username; };
         }
-        ({ pkgs, lib, config, ... }: {
-          environment.systemPackages = with pkgs; [
-            hyprland hyprpaper
-            librewolf firefox
-            steam lutris bolt-launcher
-            fastfetch kdePackages.okular
-            lm_sensors wine winetricks
-            signal-desktop simplex-chat-desktop
-            lolcat pcmanfm gvfs udisks2 usbimager
-            pkgs.qt6.qtbase pkgs.qt6.qtsvg
-            pkgs.qt6.qtmultimedia pkgs.qt6.qtvirtualkeyboard pkgs.qt6.qtwayland
-            self.packages.${system}.sddmAstronautVideo
-          ] ++ (with unstable; [
-            heroic
-          ]);
-          services.displayManager.sddm.extraPackages = with pkgs; [
-            self.packages.${system}.sddmAstronautVideo
-            pkgs.qt6.qtmultimedia
-            pkgs.qt6.qtvirtualkeyboard
-            pkgs.qt6.qtsvg
-          ];
-        })
+          (import ./packages.nix { inherit pkgs unstable self system; })
       ];
     };
   };
