@@ -1,0 +1,31 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    background-image: none;
+}
+
+window {
+    background-color: rgba(10, 0, 30, 0.45);
+}
+
+button {
+    margin: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 0, 180, 0.25);
+    background-color: rgba(40, 0, 80, 0.75);
+    background-image: none;
+    color: #ff79c6;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+button:hover {
+    background-color: rgba(255, 0, 128, 0.30);
+    background-image: none;
+    color: #ffffff;
+}
+
+button:active {
+    background-color: rgba(255, 0, 128, 0.50);
+    background-image: none;
+}
