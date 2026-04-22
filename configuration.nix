@@ -16,8 +16,42 @@
   # Hostname & networking
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  networking.networkmanager.wifi.scanRandMacAddress = true;
+  networking.networkmanager.wifi.macAddress = "random";
+  networking.firewall.enable = true;
+  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  networking.firewall.allowedUDPPorts = [ 53 67 68 ];  
+  
+  # DNS over HTTPS via Quad9
+services.resolved = {
+  enable = true;
+  dnssec = "allow-downgrade";
+  dnsovertls = "opportunistic";
+  extraConfig = ''
+    DNS=9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net
+    FallbackDNS=9.9.9.9#dns.quad9.net
+  '';
+};
+  # Kernel hardening
+boot.kernel.sysctl = {
+  "kernel.kptr_restrict" = 2;
+  "kernel.dmesg_restrict" = 1;
+  "kernel.sysrq" = 0;
+  "fs.protected_hardlinks" = 1;
+  "fs.protected_symlinks" = 1;
+  "net.ipv4.icmp_echo_ignore_broadcasts" = 1;
+  "net.ipv4.conf.all.rp_filter" = 1;
+  "net.ipv4.conf.all.accept_source_route" = 0;
+  "net.ipv4.conf.all.send_redirects" = 0;
+  "kernel.core_pattern" = "|/bin/false";
+  "kernel.yama.ptrace_scope" = 1;
+  "net.ipv4.tcp_syncookies" = 1;
+  "net.ipv4.tcp_syn_retries" = 2;
+  "net.ipv4.tcp_synack_retries" = 2;
+  "net.ipv4.tcp_max_syn_backlog" = 4096;
+}; 
 
-  # Bluetooth
+# Bluetooth
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
 
@@ -73,6 +107,24 @@
     algorithm = "zstd";
   };
 
-  programs.steam.enable = true;
+  # Service hardening
+systemd.services.wpa_supplicant.serviceConfig = {
+  PrivateTmp = true;
+  ProtectHome = true;
+  NoNewPrivileges = true;
+  ProtectSystem = "strict";
+};
+
+systemd.services.systemd-timesyncd.serviceConfig = {
+  PrivateTmp = true;
+  ProtectHome = true;
+  NoNewPrivileges = true;
+};
+
+# Nix store protection
+nix.settings.allowed-users = [ "@wheel" "root" "ryu" ];
+nix.settings.trusted-users = [ "root" ];
+
+programs.steam.enable = true;
   system.stateVersion = "25.11";
 }
