@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, username, ... }:
 let
   waybarConfig = ''
 {
@@ -76,8 +76,8 @@ let
 }
 '';
 in {
-  home.username = "ryu";
-  home.homeDirectory = "/home/ryu";
+  home.username = username;
+  home.homeDirectory = "/home/${username}";
   home.stateVersion = "25.11";
   programs.zsh = {
     enable = true;

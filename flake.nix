@@ -9,14 +9,16 @@
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, ... }:
-  let
-    system = "x86_64-linux";
-    hostname = "nixos";
-    username = "ryu";
+  let 
+  system = "x86_64-linux";
+    settings = import ./settings.nix;
+    hostname = settings.hostname;
+    username = settings.username;
+    gpu = settings.gpu;
     pkgs = nixpkgs.legacyPackages.${system};
     unstable = nixpkgs-unstable.legacyPackages.${system};
+    gpuProfile = ./profiles/${gpu}.nix;
   in {
-
     packages.${system} = {
       sddmAstronautVideo = pkgs.stdenv.mkDerivation {
         pname = "sddm-astronaut-video";
@@ -25,7 +27,7 @@
         installPhase = ''
           mkdir -p $out/share/sddm/themes/astronaut-video
           cp -r * $out/share/sddm/themes/astronaut-video/
-          sed -i "s|file:///home/ryu/sddm-themes/astronaut-video/Backgrounds/emily-in-the-cyberpunk-city.1920x1080.mp4|file://$out/share/sddm/themes/astronaut-video/Backgrounds/emily-in-the-cyberpunk-city.1920x1080.mp4|" \
+          sed -i "s|file:///home/${username}/sddm-themes/astronaut-video/Backgrounds/emily-in-the-cyberpunk-city.1920x1080.mp4|file://$out/share/sddm/themes/astronaut-video/Backgrounds/emily-in-the-cyberpunk-city.1920x1080.mp4|" \
             $out/share/sddm/themes/astronaut-video/Main.qml
         '';
       };
@@ -33,13 +35,16 @@
 
     nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
       inherit system;
+      specialArgs = { inherit username; };
       modules = [
         ./configuration.nix
+        gpuProfile
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.users.${username} = import ./home.nix;
+          home-manager.extraSpecialArgs = { inherit username; };
         }
         ({ pkgs, lib, config, ... }: {
           environment.systemPackages = with pkgs; [
