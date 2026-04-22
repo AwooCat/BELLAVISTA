@@ -47,7 +47,11 @@
           home-manager.extraSpecialArgs = { inherit username; };
         }
           (import ./packages.nix { inherit pkgs unstable self system; })
-      ];
+          ];
+    };
+    templates.default = {
+      path = ./.;
+      description = "VueBelle - Hyprland gaming NixOS flake";
     };
   };
 }
