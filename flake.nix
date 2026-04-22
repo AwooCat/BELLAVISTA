@@ -1,14 +1,16 @@
 {
   description = "Hyprland Gaming NixOS with Home Manager (VueBelle)";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-25.11";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-  };
+inputs = {
+  nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+  nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+  home-manager.url = "github:nix-community/home-manager/release-25.11";
+  home-manager.inputs.nixpkgs.follows = "nixpkgs";
+  nixvim.url = "github:nix-community/nixvim/nixos-25.11";        # ADD THIS
+  nixvim.inputs.nixpkgs.follows = "nixpkgs";                     # ADD THIS
+};
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nixvim, ... }:
   let 
   system = "x86_64-linux";
     settings = import ./settings.nix;
@@ -41,10 +43,11 @@
         gpuProfile
         home-manager.nixosModules.home-manager
         {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.${username} = import ./home.nix;
-          home-manager.extraSpecialArgs = { inherit username; };
+        home-manager.useGlobalPkgs = true;
+        home-manager.useUserPackages = true;
+        home-manager.sharedModules = [ nixvim.homeModules.nixvim ];
+        home-manager.users.${username} = import ./home.nix;
+        home-manager.extraSpecialArgs = { inherit username; };
         }
           (import ./packages.nix { inherit pkgs unstable self system; })
           ];

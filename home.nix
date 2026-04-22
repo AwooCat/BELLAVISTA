@@ -267,7 +267,9 @@ programs.zsh = {
         layerrule = blur, rofi
   layerrule = ignorezero, rofi
   layerrule = blur, logout_dialog
-layerrule = ignorezero, logout_dialog
-    '';        
+  layerrule = ignorezero, logout_dialog
+'';
   };
+
+  programs.nixvim.enable = true;
 }
