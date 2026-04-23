@@ -1,7 +1,7 @@
 { pkgs, unstable, self, system, ... }:
 {
   environment.systemPackages = with pkgs; [
-    hyprland hyprpaper
+    hyprland 
     librewolf firefox
     steam lutris bolt-launcher
     fastfetch kdePackages.okular
