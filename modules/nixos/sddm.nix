@@ -14,4 +14,6 @@
       pkgs.qt6.qtsvg
     ];
   };
+
+  environment.systemPackages = [ sddmThemePackage ];
 }
