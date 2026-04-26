@@ -1,5 +1,5 @@
 {
   username = "ryu";
-  hostname = "nixos";
+  hostname = "vuebelle";
   gpu = "nvidia-prime";
 }

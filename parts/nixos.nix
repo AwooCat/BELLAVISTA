@@ -15,7 +15,7 @@ in
           unstable = inputs.nixpkgs-unstable.legacyPackages."x86_64-linux";
 };
         modules = [
-          ../hosts/vuebelle
+          ../hosts/${settings.hostname}
           (inputs.import-tree ../modules/nixos)
           inputs.home-manager.nixosModules.home-manager
           {
