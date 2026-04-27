@@ -3,7 +3,7 @@
   # Users
   users.users.${username} = {
     isNormalUser = true;
-    extraGroups = [ "networkmanager" "wheel" "video" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "gamemode" ];    
     shell = pkgs.zsh;
   };
 
