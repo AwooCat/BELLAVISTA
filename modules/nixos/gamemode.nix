@@ -5,11 +5,11 @@
     settings = {
       general = {
         renice = 10;
+        ioprio = 0;
       };
-      gpu = {
-        apply_gpu_optimisations = "accept-responsibility";
-        gpu_device = 0;
-        amd_performance_level = "high";
+      custom = {
+        start = "nvidia-settings -a '[gpu:0]/GPUPowerMizerMode=1'";
+        end = "nvidia-settings -a '[gpu:0]/GPUPowerMizerMode=2'";
       };
     };
   };
