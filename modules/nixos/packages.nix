@@ -2,9 +2,9 @@
 {
   environment.systemPackages = with pkgs; [
     librewolf firefox
-    lutris bolt-launcher
+    lutris bolt-launcher nix-index
     fastfetch kdePackages.okular
-    lm_sensors wine winetricks
+    lm_sensors wine winetricks briar-desktop 
     signal-desktop simplex-chat-desktop
     lolcat pcmanfm gvfs udisks2 usbimager
     qt6.qtbase qt6.qtsvg
