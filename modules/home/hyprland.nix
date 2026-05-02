@@ -24,10 +24,15 @@
         "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE"
         "waybar"
         "blueman-applet"
-        "shaderbg --fps 60 eDP-1 ${../../synthwave.frag}"
+        "shaderbg --fps 60 eDP-1 ${../../fractal_cartoon.frag}"
       ];
       monitor = [ ",preferred,auto,1" ];
       env = [ "XCURSOR_SIZE,24" ];
+      windowrulev2 = [
+  "noanim, class:^(net-runelite-client-RuneLite)$"
+  "noborder, class:^(net-runelite-client-RuneLite)$"
+  "noinitialfocus, class:^(net-runelite-client-RuneLite)$, floating:1"
+];
       input = { kb_layout = "ch"; kb_variant = "de"; follow_mouse = 1; };
       general = {
         gaps_in = 5;
