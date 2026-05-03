@@ -10,7 +10,7 @@ let
 "margin-left": 12,
 "margin-right": 12,
 "modules-left": ["custom/launcher"],"modules-center": ["clock"],
-"modules-right": ["cpu","memory","network","pulseaudio","battery","tray","custom/lock","custom/power"],
+"modules-right": ["cpu","memory","network","pulseaudio","backlight","battery","tray","custom/lock","custom/power"],
   "custom/launcher": {
     "exec": "echo '{\"text\": \"󱄅\"}'",
     "interval": "once",
@@ -28,6 +28,14 @@ let
     "on-click": "hyprctl dispatch exit",
     "tooltip": false
   },
+  "backlight": {
+  "device": "amdgpu_bl2",
+  "format": "{icon} {percent}%",
+  "format-icons": ["󰃞", "󰃟", "󰃠"],
+  "on-scroll-up": "brightnessctl set +5%",
+  "on-scroll-down": "brightnessctl set 5%-",
+  "tooltip": false
+},
   "custom/power": {
     "format": "⏻",
     "on-click": "wlogout",
@@ -209,7 +217,14 @@ in {
       margin-right: 0;
       padding-right: 14px;
     }
+    #backlight {
+  color: #FF8C00;
+  background: rgba(255, 140, 0, 0.08);
+}
 
+#backlight:hover {
+  background: rgba(255, 140, 0, 0.2);
+}
     #custom-power:hover {
       background: rgba(204, 68, 255, 0.25);
     }

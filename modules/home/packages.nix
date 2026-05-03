@@ -5,7 +5,7 @@
     alacritty waybar swaylock wlogout git vim zsh
     jetbrains-mono nerd-fonts.jetbrains-mono
     papirus-icon-theme catppuccin-gtk
-    rofi pulseaudio grim slurp gimp pamixer btop htop blueman
+    rofi pulseaudio grim slurp gimp pamixer btop htop blueman brightnessctl
     (pkgs.stdenv.mkDerivation {
       pname = "shaderbg";
       version = "0.0.1";
