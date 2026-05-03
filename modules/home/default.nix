@@ -7,6 +7,7 @@
     ./hyprland.nix
     ./cursor.nix
     ./mangohud.nix
+    ./mako.nix
   ];
 
   home.username = username;
