@@ -3,11 +3,13 @@
 let
    waybarConfig = ''
 {
-  "layer": "top",
-  "position": "bottom",
-  "height": 36,
-"modules-left": ["custom/launcher"],
-"modules-center": ["clock"],
+"layer": "top",
+"position": "top",
+"height": 36,
+"margin-top": 8,
+"margin-left": 12,
+"margin-right": 12,
+"modules-left": ["custom/launcher"],"modules-center": ["clock"],
 "modules-right": ["cpu","memory","network","pulseaudio","battery","tray","custom/lock","custom/power"],
   "custom/launcher": {
     "exec": "echo '{\"text\": \"󱄅\"}'",
@@ -80,64 +82,136 @@ let
 in {
   home.file.".config/waybar/config".text = waybarConfig;
   home.file.".config/waybar/style.css".text = ''
-  * {
+    * {
       font-family: "JetBrainsMono Nerd Font", monospace;
-      font-size: 14px;
+      font-size: 13px;
       border: none;
       border-radius: 0;
       min-height: 0;
     }
+
     #waybar {
-      background: rgba(10, 5, 20, 0.85);
-      border-top: 1px solid rgba(255, 6, 181, 0.3);
-      color: #FF06B5;
+      background: rgba(12, 8, 0, 0.86);
+      border: 1px solid rgba(255, 210, 0, 0.2);
+      border-radius: 12px;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(255, 210, 0, 0.08);
     }
+
+    #custom-launcher,
+    #clock,
+    #cpu, #memory,
+    #network, #pulseaudio,
+    #battery,
+    #custom-lock, #custom-power,
+    #tray {
+      border-radius: 8px;
+      padding: 2px 10px;
+      margin: 4px 2px;
+      transition: background 0.2s ease;
+    }
+
     #custom-launcher {
-      color: #FF06B5;
+      color: #CC44FF;
       font-size: 20px;
-      padding: 0 12px;
+      padding: 0 14px;
+      margin: 0;
+      border-radius: 12px 0 0 12px;
+      background: rgba(204, 68, 255, 0.08);
     }
-    #custom-sep {
-      color: rgba(255, 6, 181, 0.3);
-      padding: 0 4px;
+
+    #custom-launcher:hover {
+      background: rgba(204, 68, 255, 0.2);
     }
+
     #clock {
-      color: #FF06B5;
-      padding: 0 12px;
+      color: #FFD200;
+      background: rgba(255, 255, 255, 0.07);
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      padding: 2px 16px;
     }
-    #cpu, #memory {
-      color: #0abdc6;
-      padding: 0 10px;
+
+    #cpu {
+      color: #FF4444;
+      background: rgba(255, 68, 68, 0.08);
     }
-    #network, #pulseaudio {
-      color: #FF06B5;
-      padding: 0 10px;
+
+    #cpu:hover {
+      background: rgba(255, 68, 68, 0.2);
     }
+
+    #memory {
+      color: #FF8C00;
+      background: rgba(255, 140, 0, 0.08);
+    }
+
+    #memory:hover {
+      background: rgba(255, 140, 0, 0.2);
+    }
+
+    #network {
+      color: #FFD200;
+      background: rgba(255, 210, 0, 0.08);
+    }
+
+    #network:hover {
+      background: rgba(255, 210, 0, 0.2);
+    }
+
+    #pulseaudio {
+      color: #39FF14;
+      background: rgba(57, 255, 20, 0.08);
+    }
+
+    #pulseaudio:hover {
+      background: rgba(57, 255, 20, 0.2);
+    }
+
     #battery {
-      color: #FF06B5;
-      padding: 0 10px;
+      color: #00B4FF;
+      background: rgba(0, 180, 255, 0.08);
     }
+
+    #battery:hover {
+      background: rgba(0, 180, 255, 0.2);
+    }
+
     #battery.warning {
-      color: #FFD300;
+      color: #FF8C00;
+      background: rgba(255, 140, 0, 0.12);
     }
+
     #battery.critical {
-      color: #43fbff;
+      color: #FF4444;
+      background: rgba(255, 68, 68, 0.12);
     }
+
     #tray {
       padding: 0 8px;
     }
+
     #custom-lock {
-      color: #0abdc6;
-      padding: 0 10px;
-      font-size: 16px;
+      color: #7B5EA7;
+      background: rgba(123, 94, 167, 0.08);
+      font-size: 15px;
     }
+
+    #custom-lock:hover {
+      background: rgba(123, 94, 167, 0.25);
+    }
+
     #custom-power {
-      color: #FF06B5;
-      padding: 0 12px;
-      font-size: 16px;
+      color: #CC44FF;
+      background: rgba(204, 68, 255, 0.08);
+      font-size: 15px;
+      border-radius: 0 12px 12px 0;
+      margin-right: 0;
+      padding-right: 14px;
     }
-    #custom-lock:hover, #custom-power:hover {
-      background: rgba(255, 6, 181, 0.15);
+
+    #custom-power:hover {
+      background: rgba(204, 68, 255, 0.25);
     }
   '';
 }
