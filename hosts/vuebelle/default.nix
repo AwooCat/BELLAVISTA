@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
   ];
   networking.hostName = hostname;
+  sops.age.keyFile = "/home/ryu/.config/sops/age/keys.txt";
   boot.kernelModules = [ "acpi_call" ];
   boot.extraModulePackages = [ config.boot.kernelPackages.acpi_call ];
   # Sync Fn+Q power mode with powerprofilesctl

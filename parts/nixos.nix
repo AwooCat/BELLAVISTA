@@ -22,8 +22,9 @@ in
         modules = [
           ../hosts/${hostname}
           (inputs.import-tree ../modules/nixos)
-          inputs.home-manager.nixosModules.home-manager
-          {
+           inputs.sops-nix.nixosModules.sops     
+           inputs.home-manager.nixosModules.home-manager
+           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.sharedModules = [ inputs.nixvim.homeModules.nixvim ];
