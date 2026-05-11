@@ -20,11 +20,13 @@
   };
 
   # Service hardening
-  systemd.services.wpa_supplicant.serviceConfig = {
+  systemd.services.iwd.serviceConfig = {
     PrivateTmp = true;
     ProtectHome = true;
     NoNewPrivileges = true;
     ProtectSystem = "strict";
+    ProtectKernelLogs = true;
+    ProtectHostname = true;
   };
 
   systemd.services.systemd-timesyncd.serviceConfig = {
