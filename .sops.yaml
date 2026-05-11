@@ -1,0 +1,8 @@
+keys:
+  - &vuebelle age1djx20t6x57v07469vkqn7vjxyctquv6k5q2s2ln36mskt4pesq3s47a6ve
+
+creation_rules:
+  - path_regex: secrets/.*\.yaml$
+    key_groups:
+      - age:
+        - *vuebelle
