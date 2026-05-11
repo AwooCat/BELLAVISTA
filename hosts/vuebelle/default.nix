@@ -5,6 +5,7 @@
   ];
   networking.hostName = hostname;
   sops.age.keyFile = "/home/ryu/.config/sops/age/keys.txt";
+  # local.mullvad.enable = true; # uncomment when Mullvad subscription arrives
   boot.kernelModules = [ "acpi_call" ];
   boot.extraModulePackages = [ config.boot.kernelPackages.acpi_call ];
   # Sync Fn+Q power mode with powerprofilesctl
