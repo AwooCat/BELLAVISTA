@@ -1,31 +1,41 @@
 { inputs, withSystem, ... }:
 let
-  settings = import ../settings.nix;
+  hosts = {
+    vuebelle = {
+      username = "ryu";
+      gpu = "nvidia-prime";
+      system = "x86_64-linux";
+    };
+  };
 in
 {
-  systems = [ "x86_64-linux" ];
-
-  flake.nixosConfigurations.${settings.hostname} =
-    withSystem "x86_64-linux" ({ config, ... }:
+  systems = [ "x86_64-linux" "aarch64-linux" ];
+  flake.nixosConfigurations = builtins.mapAttrs (hostname: host:
+    withSystem host.system ({ config, ... }:
       inputs.nixpkgs.lib.nixosSystem {
         specialArgs = {
-          username = settings.username;
-          hostname = settings.hostname;
+          username = host.username;
+          hostname = hostname;
           sddmThemePackage = config.packages.sddmAstronautVideo;
-          unstable = inputs.nixpkgs-unstable.legacyPackages."x86_64-linux";
-};
+          unstable = inputs.nixpkgs-unstable.legacyPackages.${host.system};
+        };
         modules = [
-          ../hosts/${settings.hostname}
+          ../hosts/${hostname}
           (inputs.import-tree ../modules/nixos)
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.sharedModules = [ inputs.nixvim.homeModules.nixvim ];
-            home-manager.extraSpecialArgs = { username = settings.username; };
-            home-manager.users.${settings.username} = import ../modules/home;
+            home-manager.extraSpecialArgs = { username = host.username; };
+            home-manager.users.${host.username} = import ../modules/home;
           }
-          ../profiles/${settings.gpu}.nix
+          ../profiles/${host.gpu}.nix
         ];
-      });
+      })
+  ) hosts;
+  flake.templates.default = {
+    path = ../.;
+    description = "VueBelle — Nyancat NixOS";
+  };
 }
