@@ -14,13 +14,15 @@
   # Domains=~. forces resolved to use Quad9 globally,
   # overriding per-link DNS pushed by iwd's DHCP
   services.resolved = {
-    enable = true;
-    dnssec = "allow-downgrade";
-    dnsovertls = "true";
-    extraConfig = ''
-      DNS=9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net
-      FallbackDNS=9.9.9.9#dns.quad9.net
-      Domains=~.
-    '';
+  enable = true;
+  settings = {
+    Resolve = {
+      DNS = "9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net";
+      FallbackDNS = "9.9.9.9#dns.quad9.net";
+      Domains = "~.";
+      DNSOverTLS = "true";
+      DNSSEC = "allow-downgrade";
+    };
   };
+};
 }

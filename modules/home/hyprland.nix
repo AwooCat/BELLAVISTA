@@ -1,9 +1,10 @@
 { ... }:
 
 {
-  wayland.windowManager.hyprland = {
-    enable = true;
-    settings = {
+      wayland.windowManager.hyprland = {
+  enable = true;
+  configType = "hyprlang";
+  settings = {
       "$mod" = "SUPER";
       bind = [
         "$mod, RETURN, exec, alacritty"
@@ -28,11 +29,6 @@
       ];
       monitor = [ ",preferred,auto,1" ];
       env = [ "XCURSOR_SIZE,24" ];
-      windowrulev2 = [
-  "noanim, class:^(net-runelite-client-RuneLite)$"
-  "noborder, class:^(net-runelite-client-RuneLite)$"
-  "noinitialfocus, class:^(net-runelite-client-RuneLite)$, floating:1"
-];
       input = { kb_layout = "ch"; kb_variant = "de"; follow_mouse = 1; };
       general = {
         gaps_in = 5;
@@ -50,17 +46,15 @@
       };
     };
     extraConfig = ''
-      animations {
-        enabled = yes
-        bezier = myBezier, 0.05, 0.9, 0.1, 1.05
-        animation = windows, 1, 5, myBezier, popin
-        animation = windowsOut, 1, 5, default, slide
-        animation = fade, 1, 10, default
-      }
-        layerrule = blur, rofi
-  layerrule = ignorezero, rofi
-  layerrule = blur, logout_dialog
-  layerrule = ignorezero, logout_dialog
+  animations {
+    enabled = yes
+    bezier = myBezier, 0.05, 0.9, 0.1, 1.05
+    animation = windows, 1, 5, myBezier, popin
+    animation = windowsOut, 1, 5, default, slide
+    animation = fade, 1, 10, default
+  }
+  layerrule = match:namespace ^(rofi)$, blur on
+  layerrule = match:namespace ^(logout_dialog)$, blur on
 '';
   };
 }
