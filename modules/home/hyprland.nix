@@ -54,7 +54,10 @@
     animation = fade, 1, 10, default
   }
   layerrule = match:namespace ^(rofi)$, blur on
-  layerrule = match:namespace ^(logout_dialog)$, blur on
-'';
+      layerrule = match:namespace ^(logout_dialog)$, blur on
+      windowrule = match:class ^(net-runelite-client-RuneLite)$, no_anim on
+      windowrule = match:class ^(net-runelite-client-RuneLite)$, border_size 0
+      windowrule = match:class ^(net-runelite-client-RuneLite)$, no_initial_focus on
+    '';
   };
 }
